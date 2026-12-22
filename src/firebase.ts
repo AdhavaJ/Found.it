@@ -15,7 +15,7 @@ export const firebaseConfigured = Boolean(
 );
 export const firebaseFeedEnabled = firebaseConfigured && process.env.EXPO_PUBLIC_USE_FIREBASE === 'true';
 
-export function getFoundItFirestore() {
+export function getFirestoreDatabase() {
   if (!firebaseConfigured) throw new Error('Firebase is not configured.');
   const app = getApps().length ? getApp() : initializeApp(config);
   return getFirestore(app);

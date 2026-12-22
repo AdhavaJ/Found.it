@@ -190,7 +190,7 @@ function MyPostsTab() {
 const stackOptions = { headerStyle: { backgroundColor: theme.colors.surface }, headerTintColor: theme.colors.text, contentStyle: { backgroundColor: theme.colors.background } };
 const navTheme = { ...DarkTheme, colors: { ...DarkTheme.colors, background: theme.colors.background, card: theme.colors.surface, primary: theme.colors.mint, text: theme.colors.text, border: theme.colors.border } };
 
-export function FoundItApp({ accountIntegration }: { accountIntegration?: AccountIntegration }) {
+export function AppWithAccount({ accountIntegration }: { accountIntegration?: AccountIntegration }) {
   const showWorkspace = Boolean(accountIntegration?.ready && accountIntegration.account && firebaseFeedEnabled);
   return <AccountContext.Provider value={accountIntegration}><SafeAreaProvider><NavigationContainer theme={navTheme}>
     <StatusBar style="light"/>
@@ -209,7 +209,7 @@ export function FoundItApp({ accountIntegration }: { accountIntegration?: Accoun
 }
 
 export default function App() {
-  return <FoundItApp/>;
+  return <AppWithAccount/>;
 }
 
 const s = StyleSheet.create({

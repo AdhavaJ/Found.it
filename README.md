@@ -39,7 +39,7 @@ Post and profile data operations, photo upload, and management screens are conne
 2. Review the Firebase Storage availability and billing requirements for your project before deciding whether to enable photo storage. No billing or cloud services were enabled by this project update.
 3. Copy `.env.example` to `.env` if it does not already exist. Populate the `EXPO_PUBLIC_FIREBASE_*` values with the public JavaScript SDK configuration for your project. Do not add service-account files or other private credentials. `.env` is ignored by Git.
 4. Once the database is ready and the account integration is supplied, set `EXPO_PUBLIC_USE_FIREBASE=true` in `.env`. Restart Metro with `npm start`. Leave it `false` to keep using the existing API.
-5. The default entry point still needs an account integration that supplies `AccountIntegration` to `FoundItApp`. The UI and navigation consume its state and callbacks. Until that is implemented, the Account tab explains that sign-in is unavailable and the Draft tab remains local-only.
+5. The default entry point still needs an account integration that supplies `AccountIntegration` to `AppWithAccount`. The UI and navigation consume its state and callbacks. Until that is implemented, the Account tab explains that sign-in is unavailable and the Draft tab remains local-only.
 6. On a non-production Firebase project, manually verify registration, sign-in, restart/session restoration, photo publication and display, My Posts edits/resolution/deletion, profile editing, and sign-out on the simulator. These live checks have not been performed here.
 
 ## Current limitations

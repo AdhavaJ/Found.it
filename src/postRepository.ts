@@ -4,7 +4,7 @@ import {
 import { deleteObject, getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
 import { getApp } from 'firebase/app';
 import { File } from 'expo-file-system';
-import { getFoundItFirestore } from './firebase';
+import { getFirestoreDatabase } from './firebase';
 import type { Draft } from './draftStore';
 import type { Item } from './api';
 
@@ -14,7 +14,7 @@ export type OwnedItem = Item & { photoPath?: string };
 // The caller supplies the current account's author details. These functions
 // manage post data and do not establish a user session.
 export async function publishItem(draft: Draft, author: Author): Promise<string> {
-  const db = getFoundItFirestore();
+  const db = getFirestoreDatabase();
   let imageUrl = '';
   let photoPath = '';
   const { photoUri: _photoUri, ...fields } = draft;
@@ -40,21 +40,21 @@ export async function publishItem(draft: Draft, author: Author): Promise<string>
 }
 
 export async function listMyItems(authorId: string): Promise<OwnedItem[]> {
-  const snapshot = await getDocs(query(collection(getFoundItFirestore(), 'items'), where('postedBy._id', '==', authorId)));
+  const snapshot = await getDocs(query(collection(getFirestoreDatabase(), 'items'), where('postedBy._id', '==', authorId)));
   return snapshot.docs.map(item => ({ ...item.data(), _id: item.id }) as OwnedItem)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function editItem(id: string, fields: Omit<Draft, 'photoUri' | 'status'>): Promise<void> {
-  await updateDoc(doc(getFoundItFirestore(), 'items', id), fields);
+  await updateDoc(doc(getFirestoreDatabase(), 'items', id), fields);
 }
 
 export async function resolveItem(id: string): Promise<void> {
-  await updateDoc(doc(getFoundItFirestore(), 'items', id), { status: 'resolved' });
+  await updateDoc(doc(getFirestoreDatabase(), 'items', id), { status: 'resolved' });
 }
 
 export async function deleteItem(item: OwnedItem): Promise<void> {
-  await deleteDoc(doc(getFoundItFirestore(), 'items', item._id));
+  await deleteDoc(doc(getFirestoreDatabase(), 'items', item._id));
   if (item.photoPath) {
     // The post is already removed if the optional photo cleanup fails.
     await deleteObject(ref(getStorage(getApp()), item.photoPath)).catch(() => {});

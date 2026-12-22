@@ -1,6 +1,6 @@
 import { collection, doc, getDoc, getDocs, orderBy, query, Timestamp } from 'firebase/firestore/lite';
 import { api, Item } from './api';
-import { firebaseFeedEnabled, getFoundItFirestore } from './firebase';
+import { firebaseFeedEnabled, getFirestoreDatabase } from './firebase';
 
 type Filters = { search?: string; category?: string; status?: string };
 export type FeedSource = 'firebase' | 'api';
@@ -29,7 +29,7 @@ export async function listItems(filters: Filters): Promise<FeedResult> {
   }
   if (!firebaseFeedEnabled) return fromApi(false);
   try {
-    const snapshot = await getDocs(query(collection(getFoundItFirestore(), 'items'), orderBy('date', 'desc')));
+    const snapshot = await getDocs(query(collection(getFirestoreDatabase(), 'items'), orderBy('date', 'desc')));
     const search = filters.search?.toLowerCase();
     const items = snapshot.docs.map(item => fromDocument(item.id, item.data())).filter(item =>
       (!filters.category || item.category === filters.category) &&
@@ -48,7 +48,7 @@ export async function getItem(id: string, source: FeedSource): Promise<Item> {
     const { data } = await api.get<{ item: Item }>('/items/' + encodeURIComponent(id));
     return data.item;
   }
-  const snapshot = await getDoc(doc(getFoundItFirestore(), 'items', id));
+  const snapshot = await getDoc(doc(getFirestoreDatabase(), 'items', id));
   if (!snapshot.exists()) throw new Error('This item is no longer available.');
   return fromDocument(snapshot.id, snapshot.data());
 }
