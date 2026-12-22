@@ -1,6 +1,6 @@
-# FoundIt Mobile
+# Found.it Mobile
 
-An Expo and TypeScript iOS client for the FoundIt campus lost-and-found board. The current implementation supports live public listings, search and category/status filters, item details, native sharing, refresh, loading and error states, and a locally saved photo draft.
+An Expo and TypeScript iOS client for the Found.it campus lost-and-found board. The current implementation supports live public listings, search and category/status filters, item details, native sharing, refresh, loading and error states, and a locally saved photo draft.
 
 ## Requirements
 
@@ -17,8 +17,8 @@ Use Node.js with npm, Xcode and an installed iOS Simulator runtime on macOS. For
 
 1. Install dependencies with `npm ci`.
 2. Run `npx expo prebuild --platform ios` to generate or update the native project. This installs pods when CocoaPods is available. If needed, run `cd ios && pod install && cd ..`.
-3. Open `ios/FoundIt.xcworkspace` in Xcode.
-4. Select the FoundIt scheme and an iOS Simulator, then press Run. A development build needs Metro running with `npm start`.
+3. Open `ios/Found.it.xcworkspace` in Xcode.
+4. Select the Found.it scheme and an iOS Simulator, then press Run. A development build needs Metro running with `npm start`.
 5. For a physical device, select your Apple development team in Signing & Capabilities and use a unique bundle identifier.
 
 ## Architecture
@@ -51,7 +51,7 @@ The checked-in Podfile adjusts the Expo Constants build phase for project paths 
 To build a self-contained simulator app from the command line, use
 
 ```sh
-xcodebuild -workspace ios/FoundIt.xcworkspace -scheme FoundIt -configuration Release -sdk iphonesimulator -destination 'platform=iOS Simulator,id=YOUR_SIMULATOR_UDID' -derivedDataPath /tmp/foundit-derived CODE_SIGNING_ALLOWED=NO build
+xcodebuild -workspace ios/Found.it.xcworkspace -scheme Found.it -configuration Release -sdk iphonesimulator -destination 'platform=iOS Simulator,id=YOUR_SIMULATOR_UDID' -derivedDataPath /tmp/foundit-derived CODE_SIGNING_ALLOWED=NO build
 ```
 
 List available devices with `xcrun simctl list devices available`.

@@ -10,26 +10,26 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
 		440016CAFBAEF93D3CA93365 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34D4A87A5E73BB58BC56F9F3 /* ExpoModulesProvider.swift */; };
-		86534937BF137E1B82399907 /* libPods-FoundIt.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C9ED86FF928A0C47CDB509E /* libPods-FoundIt.a */; };
+		86534937BF137E1B82399907 /* libPods-Found.it.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C9ED86FF928A0C47CDB509E /* libPods-Found.it.a */; };
 		A9EDB8301CBA5872F335DF64 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8D6048F575C18E01B1F1D283 /* PrivacyInfo.xcprivacy */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		13B07F961A680F5B00A75B9A /* FoundIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FoundIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = FoundIt/Images.xcassets; sourceTree = "<group>"; };
-		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = FoundIt/Info.plist; sourceTree = "<group>"; };
-		34D4A87A5E73BB58BC56F9F3 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-FoundIt/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		6C9ED86FF928A0C47CDB509E /* libPods-FoundIt.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FoundIt.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8D6048F575C18E01B1F1D283 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = FoundIt/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		9D8D0C70AD77DDD67CB64F0C /* Pods-FoundIt.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FoundIt.debug.xcconfig"; path = "Target Support Files/Pods-FoundIt/Pods-FoundIt.debug.xcconfig"; sourceTree = "<group>"; };
-		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = FoundIt/SplashScreen.storyboard; sourceTree = "<group>"; };
+		13B07F961A680F5B00A75B9A /* Found.it.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Found.it.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Found.it/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Found.it/Info.plist; sourceTree = "<group>"; };
+		34D4A87A5E73BB58BC56F9F3 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Found.it/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		6C9ED86FF928A0C47CDB509E /* libPods-Found.it.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Found.it.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D6048F575C18E01B1F1D283 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Found.it/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9D8D0C70AD77DDD67CB64F0C /* Pods-Found.it.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Found.it.debug.xcconfig"; path = "Target Support Files/Pods-Found.it/Pods-Found.it.debug.xcconfig"; sourceTree = "<group>"; };
+		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Found.it/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		C9C5DC2D2B67AC171150B7E8 /* Pods-FoundIt.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FoundIt.release.xcconfig"; path = "Target Support Files/Pods-FoundIt/Pods-FoundIt.release.xcconfig"; sourceTree = "<group>"; };
+		C9C5DC2D2B67AC171150B7E8 /* Pods-Found.it.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Found.it.release.xcconfig"; path = "Target Support Files/Pods-Found.it/Pods-Found.it.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = FoundIt/AppDelegate.swift; sourceTree = "<group>"; };
-		F11748442D0722820044C1D9 /* FoundIt-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "FoundIt-Bridging-Header.h"; path = "FoundIt/FoundIt-Bridging-Header.h"; sourceTree = "<group>"; };
+		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Found.it/AppDelegate.swift; sourceTree = "<group>"; };
+		F11748442D0722820044C1D9 /* Found.it-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Found.it-Bridging-Header.h"; path = "Found.it/Found.it-Bridging-Header.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,40 +37,40 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				86534937BF137E1B82399907 /* libPods-FoundIt.a in Frameworks */,
+				86534937BF137E1B82399907 /* libPods-Found.it.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		01472C6DDEE500F0AB73580A /* FoundIt */ = {
+		01472C6DDEE500F0AB73580A /* Found.it */ = {
 			isa = PBXGroup;
 			children = (
 				34D4A87A5E73BB58BC56F9F3 /* ExpoModulesProvider.swift */,
 			);
-			name = FoundIt;
+			name = Found.it;
 			sourceTree = "<group>";
 		};
-		13B07FAE1A68108700A75B9A /* FoundIt */ = {
+		13B07FAE1A68108700A75B9A /* Found.it */ = {
 			isa = PBXGroup;
 			children = (
 				F11748412D0307B40044C1D9 /* AppDelegate.swift */,
-				F11748442D0722820044C1D9 /* FoundIt-Bridging-Header.h */,
+				F11748442D0722820044C1D9 /* Found.it-Bridging-Header.h */,
 				BB2F792B24A3F905000567C9 /* Supporting */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
 				8D6048F575C18E01B1F1D283 /* PrivacyInfo.xcprivacy */,
 			);
-			name = FoundIt;
+			name = Found.it;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				6C9ED86FF928A0C47CDB509E /* libPods-FoundIt.a */,
+				6C9ED86FF928A0C47CDB509E /* libPods-Found.it.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -78,17 +78,16 @@
 		2F17A6900075C54E68327AB5 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				9D8D0C70AD77DDD67CB64F0C /* Pods-FoundIt.debug.xcconfig */,
-				C9C5DC2D2B67AC171150B7E8 /* Pods-FoundIt.release.xcconfig */,
+				9D8D0C70AD77DDD67CB64F0C /* Pods-Found.it.debug.xcconfig */,
+				C9C5DC2D2B67AC171150B7E8 /* Pods-Found.it.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
 		3DBFAC65C707C3C6A82E51D6 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				01472C6DDEE500F0AB73580A /* FoundIt */,
+				01472C6DDEE500F0AB73580A /* Found.it */,
 			);
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
@@ -103,7 +102,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				13B07FAE1A68108700A75B9A /* FoundIt */,
+				13B07FAE1A68108700A75B9A /* Found.it */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
@@ -118,7 +117,7 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* FoundIt.app */,
+				13B07F961A680F5B00A75B9A /* Found.it.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -129,15 +128,15 @@
 				BB2F792C24A3F905000567C9 /* Expo.plist */,
 			);
 			name = Supporting;
-			path = FoundIt/Supporting;
+			path = Found.it/Supporting;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		13B07F861A680F5B00A75B9A /* FoundIt */ = {
+		13B07F861A680F5B00A75B9A /* Found.it */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "FoundIt" */;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Found.it" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
 				D046564820F857929C17D6DF /* [Expo] Configure project */,
@@ -152,9 +151,9 @@
 			);
 			dependencies = (
 			);
-			name = FoundIt;
-			productName = FoundIt;
-			productReference = 13B07F961A680F5B00A75B9A /* FoundIt.app */;
+			name = Found.it;
+			productName = Found.it;
+			productReference = 13B07F961A680F5B00A75B9A /* Found.it.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -170,7 +169,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "FoundIt" */;
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Found.it" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -183,7 +182,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				13B07F861A680F5B00A75B9A /* FoundIt */,
+				13B07F861A680F5B00A75B9A /* Found.it */,
 			);
 		};
 /* End PBXProject section */
@@ -235,7 +234,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-FoundIt-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-Found.it-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -248,7 +247,7 @@
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FoundIt/Pods-FoundIt-resources.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-Found.it/Pods-Found.it-resources.sh",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/ExpoConstants_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/ExpoFileSystem/ExpoFileSystem_privacy.bundle",
@@ -267,7 +266,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FoundIt/Pods-FoundIt-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Found.it/Pods-Found.it-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		99C24F8CCC0D346EF405C565 /* [CP] Embed Pods Frameworks */ = {
@@ -276,7 +275,7 @@
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FoundIt/Pods-FoundIt-frameworks.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-Found.it/Pods-Found.it-frameworks.sh",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/React",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies/ReactNativeDependencies.framework/ReactNativeDependencies",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
@@ -289,7 +288,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FoundIt/Pods-FoundIt-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Found.it/Pods-Found.it-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		D046564820F857929C17D6DF /* [Expo] Configure project */ = {
@@ -303,18 +302,18 @@
 			inputPaths = (
 				"$(SRCROOT)/.xcode.env",
 				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/FoundIt/FoundIt.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-FoundIt/expo-configure-project.sh",
+				"$(SRCROOT)/Found.it/Found.it.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Found.it/expo-configure-project.sh",
 			);
 			name = "[Expo] Configure project";
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-FoundIt/ExpoModulesProvider.swift",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Found.it/ExpoModulesProvider.swift",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-FoundIt/expo-configure-project.sh\"\n";
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Found.it/expo-configure-project.sh\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -333,18 +332,18 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9D8D0C70AD77DDD67CB64F0C /* Pods-FoundIt.debug.xcconfig */;
+			baseConfigurationReference = 9D8D0C70AD77DDD67CB64F0C /* Pods-Found.it.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = FoundIt/FoundIt.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Found.it/Found.it.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
 				);
-				INFOPLIST_FILE = FoundIt/Info.plist;
+				INFOPLIST_FILE = Found.it/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -358,8 +357,9 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.adhavaj.foundit;
-				PRODUCT_NAME = FoundIt;
-				SWIFT_OBJC_BRIDGING_HEADER = "FoundIt/FoundIt-Bridging-Header.h";
+				PRODUCT_MODULE_NAME = Found_it;
+				PRODUCT_NAME = Found.it;
+				SWIFT_OBJC_BRIDGING_HEADER = "Found.it/Found.it-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -369,13 +369,13 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C9C5DC2D2B67AC171150B7E8 /* Pods-FoundIt.release.xcconfig */;
+			baseConfigurationReference = C9C5DC2D2B67AC171150B7E8 /* Pods-Found.it.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = FoundIt/FoundIt.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Found.it/Found.it.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = FoundIt/Info.plist;
+				INFOPLIST_FILE = Found.it/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -389,8 +389,9 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.adhavaj.foundit;
-				PRODUCT_NAME = FoundIt;
-				SWIFT_OBJC_BRIDGING_HEADER = "FoundIt/FoundIt-Bridging-Header.h";
+				PRODUCT_MODULE_NAME = Found_it;
+				PRODUCT_NAME = Found.it;
+				SWIFT_OBJC_BRIDGING_HEADER = "Found.it/Found.it-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
@@ -518,7 +519,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "FoundIt" */ = {
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Found.it" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
@@ -527,7 +528,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "FoundIt" */ = {
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Found.it" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,

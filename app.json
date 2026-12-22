@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "FoundIt",
-    "slug": "foundit",
+    "name": "Found.it",
+    "slug": "found-it",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",

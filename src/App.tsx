@@ -163,7 +163,7 @@ function Detail({ route }: NativeStackScreenProps<StackParams, 'Detail'>) {
 
 function HomeFeed(props: NativeStackScreenProps<StackParams, 'Feed'>) { return <Feed {...props}/>; }
 function BrowseFeed(props: NativeStackScreenProps<StackParams, 'Feed'>) { return <Feed {...props} browse/>; }
-function HomeStack() { return <Stack.Navigator screenOptions={stackOptions}><Stack.Screen name="Feed" component={HomeFeed} options={{ title: 'FoundIt' }}/><Stack.Screen name="Detail" component={Detail} options={{ title: 'Item details' }}/></Stack.Navigator>; }
+function HomeStack() { return <Stack.Navigator screenOptions={stackOptions}><Stack.Screen name="Feed" component={HomeFeed} options={{ title: 'Found.it' }}/><Stack.Screen name="Detail" component={Detail} options={{ title: 'Item details' }}/></Stack.Navigator>; }
 function BrowseStack() { return <Stack.Navigator screenOptions={stackOptions}><Stack.Screen name="Feed" component={BrowseFeed} options={{ title: 'Browse' }}/><Stack.Screen name="Detail" component={Detail} options={{ title: 'Item details' }}/></Stack.Navigator>; }
 function ConnectedDraft({ navigation }: NativeStackScreenProps<StackParams, 'Compose'>) {
   const integration = useContext(AccountContext);
