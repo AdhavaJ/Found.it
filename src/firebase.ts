@@ -1,5 +1,6 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore/lite';
+import { getAuth, type Auth } from 'firebase/auth';
 
 // Expo substitutes EXPO_PUBLIC values at bundle time.
 const config = {
@@ -19,4 +20,10 @@ export function getFoundItFirestore() {
   if (!firebaseConfigured) throw new Error('Firebase is not configured.');
   const app = getApps().length ? getApp() : initializeApp(config);
   return getFirestore(app);
+}
+
+export function getFoundItAuth(): Auth {
+  if (!firebaseConfigured) throw new Error('Firebase is not configured.');
+  const app = getApps().length ? getApp() : initializeApp(config);
+  return getAuth(app);
 }

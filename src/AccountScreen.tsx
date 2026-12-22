@@ -27,6 +27,9 @@ export function AccountScreen({ integration }: { integration?: AccountIntegratio
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !password) {
       setError('Enter a valid email and password.'); return;
     }
+    if (mode === 'register' && password.length < 6) {
+      setError('Choose a password with at least 6 characters.'); return;
+    }
     setBusy(true); setError('');
     try {
       if (mode === 'register') await integration.register(name.trim(), email.trim(), password);

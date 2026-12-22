@@ -31,16 +31,18 @@ The feed and item details can read from Cloud Firestore when a Firebase project 
 
 The Firestore adapter reads the `items` collection. Each document uses `title`, `description`, `category`, `status`, `location`, `date` (a timestamp or date string), and optional `imageUrl` and `postedBy` fields. `postedBy` contains `name` and `_id`. The adapter currently reads and filters the collection locally.
 
-Post and profile data operations, photo upload, and management screens are connected to navigation through the `AccountIntegration` interface in `src/AccountScreen.tsx`. The default app does not yet supply a Firebase account/session implementation. Consequently sign-in, session restoration, publishing, My Posts, and profile editing are unavailable in the default build. The Firebase feed and writes have not been tested against a live database.
+The default app now supplies a Firebase Authentication integration for registration, login, logout, and session restoration in `src/accountIntegration.ts`. Firebase session state is observed on launch and profiles are stored in the `profiles/{uid}` Firestore document.
+
+Post and profile data operations, photo upload, and management screens are connected to the account state. Publishing and My Posts require `EXPO_PUBLIC_USE_FIREBASE=true` plus a provisioned Firestore database. The Firebase feed and live account writes have not been tested against a database until the project owner supplies configuration and creates the required services.
 
 ### Owner setup
 
 1. Open the [Found-it project](https://console.firebase.google.com/project/found-it-d3e06/overview). Select the intended project and arrange a Cloud Firestore database in your chosen location. The location is a project decision. Arrange the required account provider and data access controls before using the app with real users.
 2. Review the Firebase Storage availability and billing requirements for your project before deciding whether to enable photo storage. No billing or cloud services were enabled by this project update.
 3. Copy `.env.example` to `.env` if it does not already exist. Populate the `EXPO_PUBLIC_FIREBASE_*` values with the public JavaScript SDK configuration for your project. Do not add service-account files or other private credentials. `.env` is ignored by Git.
-4. Once the database is ready and the account integration is supplied, set `EXPO_PUBLIC_USE_FIREBASE=true` in `.env`. Restart Metro with `npm start`. Leave it `false` to keep using the existing API.
-5. The default entry point still needs an account integration that supplies `AccountIntegration` to `FoundItApp`. The UI and navigation consume its state and callbacks. Until that is implemented, the Account tab explains that sign-in is unavailable and the Draft tab remains local-only.
-6. On a non-production Firebase project, manually verify registration, sign-in, restart/session restoration, photo publication and display, My Posts edits/resolution/deletion, profile editing, and sign-out on the simulator. These live checks have not been performed here.
+4. Once the database is ready, set `EXPO_PUBLIC_USE_FIREBASE=true` in `.env`. Restart Metro with `npm start`. Leave it `false` to keep using the existing API.
+5. Firebase Authentication must have Email/Password enabled. The app will display setup errors for incomplete Firebase configuration, and it will not connect to a live service without the public web-app values.
+6. On a non-production Firebase project, manually verify registration, sign-in, restart/session restoration, photo publication and display, My Posts edits/resolution/deletion, profile editing, and sign-out on the simulator. These live checks have not been performed here because this environment does not contain Firebase configuration or database credentials.
 
 ## Current limitations
 
@@ -58,7 +60,7 @@ List available devices with `xcrun simctl list devices available`.
 
 ## Verification
 
-The simulator workspace build succeeded previously. The updated iOS JavaScript bundle and `npm run typecheck` passed. The app launched on an iPhone 17 Pro simulator and displayed the existing public feed. See [the earlier simulator screenshot](docs/simulator-home.png). Live Firebase account and posting workflows remain unverified.
+The simulator workspace build succeeded previously. The updated iOS JavaScript bundle and `npm run typecheck` passed. The app launched on an iPhone 17 Pro simulator and displayed the existing public feed. See [the earlier simulator screenshot](docs/simulator-home.png). Firebase account/session code is implemented and typechecked, but live registration and posting remain unverified until Firebase configuration and Firestore/Storage services are provisioned.
 
 The hand-managed iOS project includes a scene delegate for the iOS 27 SDK. A clean Expo prebuild may replace it. Preserve the scene manifest and AppDelegate changes when regenerating native files.
 

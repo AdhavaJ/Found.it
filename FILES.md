@@ -38,6 +38,7 @@ Generated dependencies and local build outputs are excluded.
 - `package.json`
 - `src/App.tsx`
 - `src/AccountScreen.tsx`
+- `src/accountIntegration.ts`
 - `src/WorkspaceScreens.tsx`
 - `src/DraftScreen.tsx`
 - `src/api.ts`

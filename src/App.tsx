@@ -17,6 +17,7 @@ import { AccountIntegration, AccountScreen } from './AccountScreen';
 import { MyPostsScreen, ProfileScreen } from './WorkspaceScreens';
 import { publishItem } from './postRepository';
 import { firebaseFeedEnabled } from './firebase';
+import { useFirebaseAccountIntegration } from './accountIntegration';
 
 const AccountContext = createContext<AccountIntegration | undefined>(undefined);
 
@@ -206,7 +207,8 @@ export function FoundItApp({ accountIntegration }: { accountIntegration?: Accoun
 }
 
 export default function App() {
-  return <FoundItApp/>;
+  const accountIntegration = useFirebaseAccountIntegration();
+  return <FoundItApp accountIntegration={accountIntegration}/>;
 }
 
 const s = StyleSheet.create({
