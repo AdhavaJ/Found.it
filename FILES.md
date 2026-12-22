@@ -1,0 +1,45 @@
+# Project file inventory
+
+Generated dependencies and local build outputs are excluded.
+
+- `.env.example`
+- `.gitignore`
+- `FILES.md`
+- `README.md`
+- `app.json`
+- `assets/icon.png`
+- `docs/simulator-draft.png`
+- `docs/simulator-home.png`
+- `index.ts`
+- `ios/.gitignore`
+- `ios/.xcode.env`
+- `ios/FoundIt.xcodeproj/project.pbxproj`
+- `ios/FoundIt.xcworkspace/contents.xcworkspacedata`
+- `ios/FoundIt.xcworkspace/xcshareddata/xcschemes/FoundIt.xcscheme`
+- `ios/FoundIt/AppDelegate.swift`
+- `ios/FoundIt/FoundIt-Bridging-Header.h`
+- `ios/FoundIt/FoundIt.entitlements`
+- `ios/FoundIt/Images.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png`
+- `ios/FoundIt/Images.xcassets/AppIcon.appiconset/Contents.json`
+- `ios/FoundIt/Images.xcassets/Contents.json`
+- `ios/FoundIt/Images.xcassets/SplashScreenBackground.colorset/Contents.json`
+- `ios/FoundIt/Images.xcassets/SplashScreenLegacy.imageset/Contents.json`
+- `ios/FoundIt/Images.xcassets/SplashScreenLegacy.imageset/image.png`
+- `ios/FoundIt/Images.xcassets/SplashScreenLegacy.imageset/image@2x.png`
+- `ios/FoundIt/Images.xcassets/SplashScreenLegacy.imageset/image@3x.png`
+- `ios/FoundIt/Info.plist`
+- `ios/FoundIt/PrivacyInfo.xcprivacy`
+- `ios/FoundIt/SplashScreen.storyboard`
+- `ios/FoundIt/Supporting/Expo.plist`
+- `ios/Podfile`
+- `ios/Podfile.lock`
+- `ios/Podfile.properties.json`
+- `package-lock.json`
+- `package.json`
+- `src/App.tsx`
+- `src/DraftScreen.tsx`
+- `src/api.ts`
+- `src/draftStore.ts`
+- `src/draftValidation.ts`
+- `src/theme.ts`
+- `tsconfig.json`

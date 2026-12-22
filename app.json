@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "FoundIt",
+    "slug": "foundit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.adhavaj.foundit",
+      "supportsTablet": true
+    },
+    "backgroundColor": "#091725",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#091725"
+    }
+  }
+}

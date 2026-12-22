@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+.env
+.env.local
+ios/Pods/
+ios/build/
+ios/.xcode.env.local
+ios/**/xcuserdata/
+*.xcuserstate
