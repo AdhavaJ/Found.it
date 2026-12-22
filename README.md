@@ -27,7 +27,7 @@ Use Node.js with npm, Xcode and an installed iOS Simulator runtime on macOS. For
 
 ### Firebase migration status
 
-The feed and item details can read from Cloud Firestore when a Firebase project is configured. Copy `.env.example` to `.env` and fill in the Firebase web-app configuration values from your project. Set `EXPO_PUBLIC_USE_FIREBASE=true` when the database is ready. Restart Expo after changing them. The default continues to use the existing API.
+The feed and item details can read from Cloud Firestore when a Firebase project is configured. Copy `.env.example` to `.env` and fill in the Firebase web-app configuration values from your project. Set `EXPO_PUBLIC_USE_FIREBASE=true` to request the Firestore feed. Restart Expo after changing them. The default uses the existing API. If the Firebase feed request fails, the app displays a notice and falls back to the public API. Details use the same source as their feed.
 
 The Firestore adapter reads the `items` collection. Each document uses `title`, `description`, `category`, `status`, `location`, `date` (a timestamp or date string), and optional `imageUrl` and `postedBy` fields. `postedBy` contains `name` and `_id`. The adapter currently reads and filters the collection locally.
 

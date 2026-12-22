@@ -10,7 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { House, Search, MapPin, CalendarDays, Package, ArrowUpRight, Share2, RefreshCw, FilePenLine, UserRound, List } from 'lucide-react-native';
 import { errorMessage, imageUri, Item } from './api';
-import { getItem, listItems } from './items';
+import { FeedSource, getItem, listItems } from './items';
 import { theme } from './theme';
 import DraftScreen from './DraftScreen';
 import { AccountIntegration, AccountScreen } from './AccountScreen';
@@ -20,7 +20,7 @@ import { firebaseFeedEnabled } from './firebase';
 
 const AccountContext = createContext<AccountIntegration | undefined>(undefined);
 
-type StackParams = { Feed: undefined; Detail: { id: string }; Compose: undefined };
+type StackParams = { Feed: undefined; Detail: { id: string; source: FeedSource }; Compose: undefined };
 type Tabs = { Home: NavigatorScreenParams<StackParams>; Browse: NavigatorScreenParams<StackParams>; Draft: NavigatorScreenParams<StackParams>; 'My Posts': undefined; Account: undefined };
 const Stack = createNativeStackNavigator<StackParams>();
 const Tab = createBottomTabNavigator<Tabs>();
@@ -65,6 +65,8 @@ function Empty({ error, retry }: { error?: string; retry?: () => void }) {
 
 function useFeed(search: string, category: string, status: string) {
   const [items, setItems] = useState<Item[]>([]);
+  const [source, setSource] = useState<FeedSource>('api');
+  const [firebaseUnavailable, setFirebaseUnavailable] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -75,12 +77,12 @@ function useFeed(search: string, category: string, status: string) {
     setLoading(true);
     setError('');
     listItems({ search: search || undefined, category: category === 'All' ? undefined : category, status: status === 'All' ? undefined : status })
-      .then(items => { if (active) setItems(items); })
+      .then(result => { if (active) { setItems(result.items); setSource(result.source); setFirebaseUnavailable(result.firebaseUnavailable); } })
       .catch(e => { if (active) setError(errorMessage(e)); })
       .finally(() => { if (active) { setLoading(false); setRefreshing(false); } });
     return () => { active = false; };
   }, [search, category, status, revision]);
-  return { items, loading, refreshing, error, refresh };
+  return { items, source, firebaseUnavailable, loading, refreshing, error, refresh };
 }
 
 type FeedProps = NativeStackScreenProps<StackParams, 'Feed'> & { browse?: boolean };
@@ -123,9 +125,10 @@ function Feed({ navigation, browse = false }: FeedProps) {
         <Text style={s.actionText}>Explore the board</Text><ArrowUpRight color={theme.colors.ink} size={19}/>
       </Pressable>}
       <Text style={s.sectionTitle}>{browse ? 'Community board' : 'Recently posted'}</Text>
+      {feed.firebaseUnavailable && <Text accessibilityLiveRegion="polite" style={s.muted}>Firebase is unavailable. Showing the existing public board.</Text>}
     </View>}
     ListEmptyComponent={feed.loading ? <><Skeleton/><Skeleton/></> : <Empty error={feed.error} retry={feed.error ? feed.refresh : undefined}/>}
-    renderItem={({ item }) => <Card item={item} onPress={() => navigation.navigate('Detail', { id: item._id })}/>}
+    renderItem={({ item }) => <Card item={item} onPress={() => navigation.navigate('Detail', { id: item._id, source: feed.source })}/>}
   />;
 }
 
@@ -136,11 +139,11 @@ function Detail({ route }: NativeStackScreenProps<StackParams, 'Detail'>) {
   useEffect(() => {
     let active = true;
     setItem(undefined); setError('');
-    getItem(route.params.id)
+    getItem(route.params.id, route.params.source)
       .then(item => { if (active) setItem(item); })
       .catch(e => { if (active) setError(errorMessage(e)); });
     return () => { active = false; };
-  }, [route.params.id, revision]);
+  }, [route.params.id, route.params.source, revision]);
   if (!item) return <View style={s.screen}>{error ? <Empty error={error} retry={() => setRevision(v => v + 1)}/> : <Skeleton/>}</View>;
   const uri = imageUri(item.imageUrl);
   return <ScrollView style={s.screen} contentContainerStyle={s.list}>
