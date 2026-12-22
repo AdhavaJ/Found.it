@@ -21,6 +21,8 @@ function authMessage(error: unknown): Error {
   if (code.includes('invalid-email')) return new Error('Enter a valid email address.');
   if (code.includes('network-request-failed')) return new Error('Check your connection and try again.');
   if (code.includes('too-many-requests')) return new Error('Too many attempts. Wait a moment and try again.');
+  if (code.includes('user-disabled')) return new Error('This account has been disabled.');
+  if (code.includes('operation-not-allowed')) return new Error('Email/password sign-in is not enabled for this Firebase project.');
   return error;
 }
 

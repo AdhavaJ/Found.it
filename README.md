@@ -43,6 +43,8 @@ Post and profile data operations, photo upload, and management screens are conne
 4. Once the database is ready, set `EXPO_PUBLIC_USE_FIREBASE=true` in `.env`. Restart Metro with `npm start`. Leave it `false` to keep using the existing API.
 5. Firebase Authentication must have Email/Password enabled. The app will display setup errors for incomplete Firebase configuration, and it will not connect to a live service without the public web-app values.
 6. On a non-production Firebase project, manually verify registration, sign-in, restart/session restoration, photo publication and display, My Posts edits/resolution/deletion, profile editing, and sign-out on the simulator. These live checks have not been performed here because this environment does not contain Firebase configuration or database credentials.
+7. The repository includes `firestore.rules` and `storage.rules` templates. An administrator must review and publish them in the Firebase Console; the app does not deploy or change Firebase Console configuration.
+8. Photo uploads remain blocked unless Firebase Storage is enabled and `EXPO_PUBLIC_FIREBASE_STORAGE_ENABLED=true` is set. Leave it `false` on Spark; the app preserves drafts and reports Storage as unavailable.
 
 ## Current limitations
 

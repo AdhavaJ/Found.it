@@ -3,6 +3,8 @@
 Generated dependencies and local build outputs are excluded.
 
 - `.env.example`
+- `firestore.rules`
+- `storage.rules`
 - `.gitignore`
 - `FILES.md`
 - `README.md`
