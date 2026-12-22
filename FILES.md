@@ -37,6 +37,7 @@ Generated dependencies and local build outputs are excluded.
 - `package-lock.json`
 - `package.json`
 - `src/App.tsx`
+- `src/AccountScreen.tsx`
 - `src/WorkspaceScreens.tsx`
 - `src/DraftScreen.tsx`
 - `src/api.ts`

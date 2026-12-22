@@ -25,17 +25,26 @@ Use Node.js with npm, Xcode and an installed iOS Simulator runtime on macOS. For
 
 `src/theme.ts` holds the shared visual tokens. `src/api.ts` configures the public API client and item types. `src/App.tsx` contains navigation and the public feed and detail screens. The native Xcode project lives in `ios/`.
 
-### Optional Firebase feed
+### Firebase migration status
 
 The feed and item details can read from Cloud Firestore when a Firebase project is configured. Copy `.env.example` to `.env` and fill in the Firebase web-app configuration values from your project. Set `EXPO_PUBLIC_USE_FIREBASE=true` when the database is ready. Restart Expo after changing them. The default continues to use the existing API.
 
 The Firestore adapter reads the `items` collection. Each document uses `title`, `description`, `category`, `status`, `location`, `date` (a timestamp or date string), and optional `imageUrl` and `postedBy` fields. `postedBy` contains `name` and `_id`. The adapter currently reads and filters the collection locally.
 
-Post and profile data operations and reusable management screens are implemented. The screens and publishing callback still need to be connected to the account session and navigation. The Firebase feed and writes have not been tested against a live database.
+Post and profile data operations, photo upload, and management screens are connected to navigation through the `AccountIntegration` interface in `src/AccountScreen.tsx`. The default app does not yet supply a Firebase account/session implementation. Consequently sign-in, session restoration, publishing, My Posts, and profile editing are unavailable in the default build. The Firebase feed and writes have not been tested against a live database.
+
+### Owner setup
+
+1. Open the [Found-it project](https://console.firebase.google.com/project/found-it-d3e06/overview). Select the intended project and arrange a Cloud Firestore database in your chosen location. The location is a project decision. Arrange the required account provider and data access controls before using the app with real users.
+2. Review the Firebase Storage availability and billing requirements for your project before deciding whether to enable photo storage. No billing or cloud services were enabled by this project update.
+3. Copy `.env.example` to `.env` if it does not already exist. Populate the `EXPO_PUBLIC_FIREBASE_*` values with the public JavaScript SDK configuration for your project. Do not add service-account files or other private credentials. `.env` is ignored by Git.
+4. Once the database is ready and the account integration is supplied, set `EXPO_PUBLIC_USE_FIREBASE=true` in `.env`. Restart Metro with `npm start`. Leave it `false` to keep using the existing API.
+5. The default entry point still needs an account integration that supplies `AccountIntegration` to `FoundItApp`. The UI and navigation consume its state and callbacks. Until that is implemented, the Account tab explains that sign-in is unavailable and the Draft tab remains local-only.
+6. On a non-production Firebase project, manually verify registration, sign-in, restart/session restoration, photo publication and display, My Posts edits/resolution/deletion, profile editing, and sign-out on the simulator. These live checks have not been performed here.
 
 ## Current limitations
 
-The Draft tab saves one local draft and an optional photo on the device. It does not publish or upload the photo. Account registration, login, posting, photo uploads and managing personal posts are not implemented. The public API returns a complete list, so the feed progressively renders received results locally. Server-side pagination would require a backend change. The existing backend and frontend have been left untouched.
+The default build saves one local draft and an optional photo on the device. Publishing requires the account integration and a ready Firebase project. The public API returns a complete list, so the feed progressively renders received results locally. Server-side pagination would require a backend change. The existing backend and frontend have been left untouched.
 
 The checked-in Podfile adjusts the Expo Constants build phase for project paths containing spaces. Keep this adjustment if regenerating the native project with `expo prebuild --clean`.
 
@@ -49,7 +58,7 @@ List available devices with `xcrun simctl list devices available`.
 
 ## Verification
 
-The Release simulator workspace build succeeded on an iPhone 17 Pro simulator. The installed app launched and displayed live public listings. See [the simulator screenshot](docs/simulator-home.png). TypeScript passed with `npm run typecheck`. Account and posting workflows remain unverified because they are not implemented.
+The simulator workspace build succeeded previously. The updated iOS JavaScript bundle and `npm run typecheck` passed. The app launched on an iPhone 17 Pro simulator and displayed the existing public feed. See [the earlier simulator screenshot](docs/simulator-home.png). Live Firebase account and posting workflows remain unverified.
 
 The hand-managed iOS project includes a scene delegate for the iOS 27 SDK. A clean Expo prebuild may replace it. Preserve the scene manifest and AppDelegate changes when regenerating native files.
 
