@@ -73,18 +73,19 @@ export function MyPostsScreen({ authorId }: { authorId: string }) {
   </ScrollView>;
 }
 
-export function ProfileScreen({ accountId, onLogout }: { accountId: string; onLogout: () => void }) {
-  const [profile, setProfile] = useState<Profile>({ name: '', campus: '' });
+export function ProfileScreen({ accountId, accountName, enabled, onLogout }: { accountId: string; accountName: string; enabled: boolean; onLogout: () => Promise<void> }) {
+  const [profile, setProfile] = useState<Profile>({ name: accountName, campus: '' });
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     setBusy(true);
     getProfile(accountId).then(p => { if (active && p) setProfile(p); })
       .catch(e => { if (active) setNotice(message(e)); })
       .finally(() => { if (active) setBusy(false); });
     return () => { active = false; };
-  }, [accountId]);
+  }, [accountId, enabled]);
   async function save() {
     if (profile.name.trim().length < 2) { setNotice('Enter a name of at least 2 characters.'); return; }
     setBusy(true); setNotice('');
@@ -92,15 +93,22 @@ export function ProfileScreen({ accountId, onLogout }: { accountId: string; onLo
     catch (e) { setNotice(message(e)); }
     finally { setBusy(false); }
   }
+  async function logout() {
+    setBusy(true); setNotice('');
+    try { await onLogout(); }
+    catch (e) { setNotice(message(e)); }
+    finally { setBusy(false); }
+  }
   return <ScrollView style={s.screen} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
     <Text style={s.title}>Profile</Text>
+    {!enabled && <Text style={s.label}>{accountName} · Profile editing is unavailable until Firebase is ready.</Text>}
     <View style={s.panel}>
-      <Text style={s.label}>Name</Text><TextInput style={s.input} value={profile.name} maxLength={80} onChangeText={name => setProfile({ ...profile, name })}/>
-      <Text style={s.label}>Campus</Text><TextInput style={s.input} value={profile.campus} maxLength={120} onChangeText={campus => setProfile({ ...profile, campus })}/>
-      <Action label="Save profile" disabled={busy} onPress={() => void save()}/>
+      <Text style={s.label}>Name</Text><TextInput style={s.input} editable={enabled} value={profile.name} maxLength={80} onChangeText={name => setProfile({ ...profile, name })}/>
+      <Text style={s.label}>Campus</Text><TextInput style={s.input} editable={enabled} value={profile.campus} maxLength={120} onChangeText={campus => setProfile({ ...profile, campus })}/>
+      <Action label="Save profile" disabled={busy || !enabled} onPress={() => void save()}/>
     </View>
     {!!notice && <Text accessibilityLiveRegion="polite" style={s.label}>{notice}</Text>}
-    <Action label="Sign out" onPress={onLogout}/>
+    <Action label="Sign out" disabled={busy} onPress={() => void logout()}/>
   </ScrollView>;
 }
 

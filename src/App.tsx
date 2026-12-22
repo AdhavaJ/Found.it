@@ -1,21 +1,27 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   View, Text, Pressable, ScrollView, FlatList, TextInput, Image, Share,
   StyleSheet, RefreshControl,
 } from 'react-native';
-import { NavigationContainer, DarkTheme, NavigatorScreenParams } from '@react-navigation/native';
+import { NavigationContainer, DarkTheme, NavigatorScreenParams, useFocusEffect } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { House, Search, MapPin, CalendarDays, Package, ArrowUpRight, Share2, RefreshCw, FilePenLine } from 'lucide-react-native';
+import { House, Search, MapPin, CalendarDays, Package, ArrowUpRight, Share2, RefreshCw, FilePenLine, UserRound, List } from 'lucide-react-native';
 import { errorMessage, imageUri, Item } from './api';
 import { getItem, listItems } from './items';
 import { theme } from './theme';
 import DraftScreen from './DraftScreen';
+import { AccountIntegration, AccountScreen } from './AccountScreen';
+import { MyPostsScreen, ProfileScreen } from './WorkspaceScreens';
+import { publishItem } from './postRepository';
+import { firebaseFeedEnabled } from './firebase';
+
+const AccountContext = createContext<AccountIntegration | undefined>(undefined);
 
 type StackParams = { Feed: undefined; Detail: { id: string }; Compose: undefined };
-type Tabs = { Home: NavigatorScreenParams<StackParams>; Browse: NavigatorScreenParams<StackParams>; Draft: NavigatorScreenParams<StackParams> };
+type Tabs = { Home: NavigatorScreenParams<StackParams>; Browse: NavigatorScreenParams<StackParams>; Draft: NavigatorScreenParams<StackParams>; 'My Posts': undefined; Account: undefined };
 const Stack = createNativeStackNavigator<StackParams>();
 const Tab = createBottomTabNavigator<Tabs>();
 const categories = ['All', 'Electronics', 'ID/Cards', 'Clothing', 'Accessories', 'Books', 'Other'];
@@ -85,6 +91,11 @@ function Feed({ navigation, browse = false }: FeedProps) {
   const [status, setStatus] = useState('All');
   const [visible, setVisible] = useState(12);
   const feed = useFeed(search, category, status);
+  const hasFocused = useRef(false);
+  useFocusEffect(useCallback(() => {
+    if (hasFocused.current) feed.refresh();
+    else hasFocused.current = true;
+  }, [feed.refresh]));
   useEffect(() => {
     const timer = setTimeout(() => { setSearch(input.trim()); setVisible(12); }, 350);
     return () => clearTimeout(timer);
@@ -151,23 +162,51 @@ function HomeFeed(props: NativeStackScreenProps<StackParams, 'Feed'>) { return <
 function BrowseFeed(props: NativeStackScreenProps<StackParams, 'Feed'>) { return <Feed {...props} browse/>; }
 function HomeStack() { return <Stack.Navigator screenOptions={stackOptions}><Stack.Screen name="Feed" component={HomeFeed} options={{ title: 'FoundIt' }}/><Stack.Screen name="Detail" component={Detail} options={{ title: 'Item details' }}/></Stack.Navigator>; }
 function BrowseStack() { return <Stack.Navigator screenOptions={stackOptions}><Stack.Screen name="Feed" component={BrowseFeed} options={{ title: 'Browse' }}/><Stack.Screen name="Detail" component={Detail} options={{ title: 'Item details' }}/></Stack.Navigator>; }
-function DraftStack() { return <Stack.Navigator screenOptions={stackOptions} initialRouteName="Compose"><Stack.Screen name="Compose" component={DraftScreen} options={{ title: 'Compose' }}/></Stack.Navigator>; }
+function ConnectedDraft({ navigation }: NativeStackScreenProps<StackParams, 'Compose'>) {
+  const integration = useContext(AccountContext);
+  const account = integration?.account;
+  const onPublish = account && firebaseFeedEnabled ? async (draft: Parameters<typeof publishItem>[0]) => {
+    await publishItem(draft, { _id: account.id, name: account.name });
+    navigation.getParent()?.navigate('Home');
+  } : undefined;
+  return <DraftScreen onPublish={onPublish}/>;
+}
+function DraftStack() { return <Stack.Navigator screenOptions={stackOptions} initialRouteName="Compose"><Stack.Screen name="Compose" component={ConnectedDraft} options={{ title: 'Compose' }}/></Stack.Navigator>; }
+function AccountTab() {
+  const integration = useContext(AccountContext);
+  if (integration?.ready && integration.account) {
+    return <ProfileScreen key={integration.account.id} accountId={integration.account.id} accountName={integration.account.name} enabled={firebaseFeedEnabled} onLogout={integration.signOut}/>;
+  }
+  return <AccountScreen integration={integration}/>;
+}
+function MyPostsTab() {
+  const integration = useContext(AccountContext);
+  return integration?.ready && integration.account && firebaseFeedEnabled
+    ? <MyPostsScreen authorId={integration.account.id}/> : <AccountScreen integration={integration}/>;
+}
 const stackOptions = { headerStyle: { backgroundColor: theme.colors.surface }, headerTintColor: theme.colors.text, contentStyle: { backgroundColor: theme.colors.background } };
 const navTheme = { ...DarkTheme, colors: { ...DarkTheme.colors, background: theme.colors.background, card: theme.colors.surface, primary: theme.colors.mint, text: theme.colors.text, border: theme.colors.border } };
 
-export default function App() {
-  return <SafeAreaProvider><NavigationContainer theme={navTheme}>
+export function FoundItApp({ accountIntegration }: { accountIntegration?: AccountIntegration }) {
+  const showWorkspace = Boolean(accountIntegration?.ready && accountIntegration.account && firebaseFeedEnabled);
+  return <AccountContext.Provider value={accountIntegration}><SafeAreaProvider><NavigationContainer theme={navTheme}>
     <StatusBar style="light"/>
     <Tab.Navigator screenOptions={({ route }) => ({
       headerShown: false, tabBarActiveTintColor: theme.colors.mint, tabBarInactiveTintColor: theme.colors.muted,
       tabBarStyle: { backgroundColor: theme.colors.surface, borderTopColor: theme.colors.border },
-      tabBarIcon: ({ color, size }) => route.name === 'Home' ? <House color={color} size={size}/> : route.name === 'Draft' ? <FilePenLine color={color} size={size}/> : <Search color={color} size={size}/>,
+      tabBarIcon: ({ color, size }) => route.name === 'Home' ? <House color={color} size={size}/> : route.name === 'Draft' ? <FilePenLine color={color} size={size}/> : route.name === 'Account' ? <UserRound color={color} size={size}/> : route.name === 'My Posts' ? <List color={color} size={size}/> : <Search color={color} size={size}/>,
     })}>
       <Tab.Screen name="Home" component={HomeStack}/>
       <Tab.Screen name="Browse" component={BrowseStack}/>
       <Tab.Screen name="Draft" component={DraftStack}/>
+      {showWorkspace && <Tab.Screen name="My Posts" component={MyPostsTab}/>}
+      <Tab.Screen name="Account" component={AccountTab}/>
     </Tab.Navigator>
-  </NavigationContainer></SafeAreaProvider>;
+  </NavigationContainer></SafeAreaProvider></AccountContext.Provider>;
+}
+
+export default function App() {
+  return <FoundItApp/>;
 }
 
 const s = StyleSheet.create({

@@ -3,6 +3,7 @@ import {
 } from 'firebase/firestore/lite';
 import { deleteObject, getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
 import { getApp } from 'firebase/app';
+import { File } from 'expo-file-system';
 import { getFoundItFirestore } from './firebase';
 import type { Draft } from './draftStore';
 import type { Item } from './api';
@@ -16,17 +17,18 @@ export async function publishItem(draft: Draft, author: Author): Promise<string>
   const db = getFoundItFirestore();
   let imageUrl = '';
   let photoPath = '';
-  if (draft.photoUri) {
-    const response = await fetch(draft.photoUri);
-    if (!response.ok) throw new Error('Could not read the selected photo.');
-    const blob = await response.blob();
-    photoPath = 'items/' + author._id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2);
-    const photo = ref(getStorage(getApp()), photoPath);
-    await uploadBytes(photo, blob, { contentType: blob.type || 'image/jpeg' });
-    imageUrl = await getDownloadURL(photo);
-  }
   const { photoUri: _photoUri, ...fields } = draft;
   try {
+    if (draft.photoUri) {
+      const file = new File(draft.photoUri);
+      if (!file.exists) throw new Error('The selected photo is no longer available.');
+      if (file.size > 5 * 1024 * 1024) throw new Error('Choose a photo smaller than 5 MB.');
+      const bytes = await file.bytes();
+      photoPath = 'items/' + author._id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2);
+      const photo = ref(getStorage(getApp()), photoPath);
+      await uploadBytes(photo, bytes, { contentType: file.type || 'image/jpeg' });
+      imageUrl = await getDownloadURL(photo);
+    }
     const item = await addDoc(collection(db, 'items'), {
       ...fields, postedBy: author, ...(imageUrl ? { imageUrl, photoPath } : {}),
     });
