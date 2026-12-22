@@ -1,0 +1,22 @@
+import { getApp, getApps, initializeApp } from 'firebase/app';
+import { getFirestore } from 'firebase/firestore/lite';
+
+// Expo substitutes EXPO_PUBLIC values at bundle time.
+const config = {
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+};
+
+export const firebaseConfigured = Boolean(
+  config.apiKey && config.authDomain && config.projectId && config.appId,
+);
+export const firebaseFeedEnabled = firebaseConfigured && process.env.EXPO_PUBLIC_USE_FIREBASE === 'true';
+
+export function getFoundItFirestore() {
+  if (!firebaseConfigured) throw new Error('Firebase is not configured.');
+  const app = getApps().length ? getApp() : initializeApp(config);
+  return getFirestore(app);
+}

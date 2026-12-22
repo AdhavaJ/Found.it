@@ -9,7 +9,8 @@ import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navig
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { House, Search, MapPin, CalendarDays, Package, ArrowUpRight, Share2, RefreshCw, FilePenLine } from 'lucide-react-native';
-import { api, errorMessage, imageUri, Item } from './api';
+import { errorMessage, imageUri, Item } from './api';
+import { getItem, listItems } from './items';
 import { theme } from './theme';
 import DraftScreen from './DraftScreen';
 
@@ -67,9 +68,8 @@ function useFeed(search: string, category: string, status: string) {
     let active = true;
     setLoading(true);
     setError('');
-    api.get<{ success: boolean; items: Item[] }>('/items', {
-      params: { search: search || undefined, category: category === 'All' ? undefined : category, status: status === 'All' ? undefined : status },
-    }).then(({ data }) => { if (active) setItems(data.items); })
+    listItems({ search: search || undefined, category: category === 'All' ? undefined : category, status: status === 'All' ? undefined : status })
+      .then(items => { if (active) setItems(items); })
       .catch(e => { if (active) setError(errorMessage(e)); })
       .finally(() => { if (active) { setLoading(false); setRefreshing(false); } });
     return () => { active = false; };
@@ -125,8 +125,8 @@ function Detail({ route }: NativeStackScreenProps<StackParams, 'Detail'>) {
   useEffect(() => {
     let active = true;
     setItem(undefined); setError('');
-    api.get<{ item: Item }>('/items/' + route.params.id)
-      .then(({ data }) => { if (active) setItem(data.item); })
+    getItem(route.params.id)
+      .then(item => { if (active) setItem(item); })
       .catch(e => { if (active) setError(errorMessage(e)); });
     return () => { active = false; };
   }, [route.params.id, revision]);

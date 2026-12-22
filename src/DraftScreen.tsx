@@ -15,13 +15,14 @@ function emptyDraft(): Draft {
   return { title: '', description: '', category: 'Other', status: 'lost', location: '', date: today() };
 }
 
-export default function DraftScreen() {
+export default function DraftScreen({ onPublish }: { onPublish?: (draft: Draft) => Promise<void> }) {
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<DraftFieldErrors>({});
   const [confirmClear, setConfirmClear] = useState(false);
   const [hasSaved, setHasSaved] = useState(false);
+  const [publishing, setPublishing] = useState(false);
   useEffect(() => {
     try {
       const saved = loadDraft();
@@ -70,11 +71,29 @@ export default function DraftScreen() {
       setError(''); setFieldErrors({}); setMessage('Draft cleared.');
     } catch { setError('Could not clear the saved draft. Please try again.'); }
   }
+  async function publish() {
+    if (!onPublish) return;
+    setError(''); setMessage('');
+    const errors = validateDraft(draft, today());
+    if (!draft.description.trim()) errors.description = 'Add a description before publishing.';
+    if (!draft.location.trim()) errors.location = 'Add a location before publishing.';
+    if (!draft.date) errors.date = 'Choose a date before publishing.';
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) return;
+    setPublishing(true);
+    try {
+      await onPublish({ ...draft, title: draft.title.trim(), description: draft.description.trim(), location: draft.location.trim() });
+      try { clearDraft(); } catch { /* The post has already been published. */ }
+      setDraft(emptyDraft()); setHasSaved(false); setMessage('Post published.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not publish the post. Please try again.');
+    } finally { setPublishing(false); }
+  }
   return <KeyboardAvoidingView style={s.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
       <Text style={s.eyebrow}>FOUND.IT / COMPOSE</Text>
       <Text style={s.title}>Prepare a post</Text>
-      <Text style={s.muted}>Save a photo and details on this device while preparing your campus post. Drafts are not published to the board.</Text>
+      <Text style={s.muted}>Save a photo and details on this device while preparing your campus post.</Text>
       <View style={s.panel}>
         <Text style={s.label}>Photo</Text>
         {draft.photoUri && <Image source={{ uri: draft.photoUri }} style={s.preview} accessibilityLabel="Selected item photo"/>}
@@ -113,6 +132,9 @@ export default function DraftScreen() {
       </View>
       {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
       {!!message && <Text accessibilityLiveRegion="polite" style={s.success}>{message}</Text>}
+      {onPublish && <Pressable accessibilityRole="button" disabled={publishing} style={s.primary} onPress={() => void publish()}>
+        <Text style={s.primaryText}>{publishing ? 'Publishing…' : 'Publish post'}</Text>
+      </Pressable>}
       <Pressable accessibilityRole="button" style={s.primary} onPress={save}>
         <Check size={19} color={theme.colors.ink}/><Text style={s.primaryText}>Save local draft</Text>
       </Pressable>
