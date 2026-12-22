@@ -25,6 +25,14 @@ Use Node.js with npm, Xcode and an installed iOS Simulator runtime on macOS. For
 
 `src/theme.ts` holds the shared visual tokens. `src/api.ts` configures the public API client and item types. `src/App.tsx` contains navigation and the public feed and detail screens. The native Xcode project lives in `ios/`.
 
+### Optional Firebase feed
+
+The feed and item details can read from Cloud Firestore when a Firebase project is configured. Copy `.env.example` to `.env` and fill in the Firebase web-app configuration values from your project. Set `EXPO_PUBLIC_USE_FIREBASE=true` when the database is ready. Restart Expo after changing them. The default continues to use the existing API.
+
+The Firestore adapter reads the `items` collection. Each document uses `title`, `description`, `category`, `status`, `location`, `date` (a timestamp or date string), and optional `imageUrl` and `postedBy` fields. `postedBy` contains `name` and `_id`. The adapter currently reads and filters the collection locally.
+
+Post and profile data operations and reusable management screens are implemented. The screens and publishing callback still need to be connected to the account session and navigation. The Firebase feed and writes have not been tested against a live database.
+
 ## Current limitations
 
 The Draft tab saves one local draft and an optional photo on the device. It does not publish or upload the photo. Account registration, login, posting, photo uploads and managing personal posts are not implemented. The public API returns a complete list, so the feed progressively renders received results locally. Server-side pagination would require a backend change. The existing backend and frontend have been left untouched.

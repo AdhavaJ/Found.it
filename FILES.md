@@ -37,8 +37,13 @@ Generated dependencies and local build outputs are excluded.
 - `package-lock.json`
 - `package.json`
 - `src/App.tsx`
+- `src/WorkspaceScreens.tsx`
 - `src/DraftScreen.tsx`
 - `src/api.ts`
+- `src/firebase.ts`
+- `src/items.ts`
+- `src/postRepository.ts`
+- `src/profileRepository.ts`
 - `src/draftStore.ts`
 - `src/draftValidation.ts`
 - `src/theme.ts`
