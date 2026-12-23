@@ -3,8 +3,8 @@ import {
   View, Text, Pressable, ScrollView, FlatList, TextInput, Image, Share,
   StyleSheet, RefreshControl,
 } from 'react-native';
-import { NavigationContainer, DarkTheme, NavigatorScreenParams, useFocusEffect } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer, DarkTheme, NavigatorScreenParams, useFocusEffect, useNavigation } from '@react-navigation/native';
+import { BottomTabNavigationProp, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -175,10 +175,11 @@ function ConnectedDraft({ navigation }: NativeStackScreenProps<StackParams, 'Com
 function DraftStack() { return <Stack.Navigator screenOptions={stackOptions} initialRouteName="Compose"><Stack.Screen name="Compose" component={ConnectedDraft} options={{ title: 'Compose' }}/></Stack.Navigator>; }
 function AccountTab() {
   const integration = useContext(AccountContext);
+  const navigation = useNavigation<BottomTabNavigationProp<Tabs>>();
   if (integration?.ready && integration.account) {
     return <ProfileScreen key={integration.account.id} accountId={integration.account.id} accountName={integration.account.name} enabled={firebaseFeedEnabled} onLogout={integration.signOut}/>;
   }
-  return <AccountScreen integration={integration}/>;
+  return <AccountScreen integration={integration} onSuccess={() => navigation.navigate('Home', { screen: 'Feed' })}/>;
 }
 function MyPostsTab() {
   const integration = useContext(AccountContext);

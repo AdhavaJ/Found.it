@@ -17,6 +17,7 @@ const baseURL = process.env.EXPO_PUBLIC_API_URL ||
 export const api = axios.create({ baseURL, timeout: 30000 });
 export function imageUri(path?: string) {
   if (!path) return undefined;
+  if (path.startsWith('data:image/')) return path;
   return /^https?:\/\//.test(path) ? path : baseURL.replace(/\/api\/?$/, '') + path;
 }
 export function errorMessage(error: unknown) {

@@ -3,6 +3,8 @@
 Generated dependencies and local build outputs are excluded.
 
 - `.env.example`
+- `.firebaserc`
+- `firebase.json`
 - `firestore.rules`
 - `storage.rules`
 - `.gitignore`

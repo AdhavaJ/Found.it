@@ -64,6 +64,17 @@ List available devices with `xcrun simctl list devices available`.
 
 The simulator workspace build succeeded previously. The updated iOS JavaScript bundle and `npm run typecheck` passed. The app launched on an iPhone 17 Pro simulator and displayed the existing public feed. See [the earlier simulator screenshot](docs/simulator-home.png). Firebase account/session code is implemented and typechecked, but live registration and posting remain unverified until Firebase configuration and Firestore/Storage services are provisioned.
 
+### Audit status
+
+- Authentication registration, login, logout, session restoration, and Firebase error mapping are implemented in `src/accountIntegration.ts`.
+- React Native Auth persistence uses Firebase Auth initialization with AsyncStorage when the React Native persistence export is available.
+- The public Home/Browse feed can switch from the existing REST API to Firestore via `EXPO_PUBLIC_USE_FIREBASE=true`.
+- Profiles are keyed by `profiles/{uid}` and post ownership is checked against `postedBy._id`.
+- Photo publishing uses Firebase Storage when `EXPO_PUBLIC_FIREBASE_STORAGE_ENABLED=true`; otherwise it compresses to a small JPEG data URI and stores it on the item document.
+- `firestore.rules` permits public item reads and UID-owned item/profile writes.
+- `storage.rules` permits public image reads and UID-owned image writes under 5 MB.
+- No `.env` or authenticated Firebase CLI session exists in this workspace. Live calls and rules deployment cannot be performed here.
+
 The hand-managed iOS project includes a scene delegate for the iOS 27 SDK. A clean Expo prebuild may replace it. Preserve the scene manifest and AppDelegate changes when regenerating native files.
 
 The iOS 27 launch fix creates the React Native window in a scene delegate. The iPhone 18 Pro simulator displayed Home and the Draft screen after the targeted Debug build. Photo selection and saving were not exercised manually. See [Expo's scene lifecycle guide](https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md).

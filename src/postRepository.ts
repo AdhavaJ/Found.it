@@ -5,6 +5,7 @@ import { deleteObject, getDownloadURL, getStorage, ref, uploadBytes } from 'fire
 import { getApp } from 'firebase/app';
 import { getDoc } from 'firebase/firestore/lite';
 import { File } from 'expo-file-system';
+import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import { firebaseStorageEnabled, getFoundItAuth, getFoundItFirestore } from './firebase';
 import type { Draft } from './draftStore';
 import type { Item } from './api';
@@ -23,17 +24,28 @@ export async function publishItem(draft: Draft, author: Author): Promise<string>
   const { photoUri: _photoUri, ...fields } = draft;
   try {
     if (draft.photoUri) {
-      if (!firebaseStorageEnabled) {
-        throw new Error('Photo publishing is unavailable while Firebase Storage is disabled. Save the draft and keep it without a photo, or enable Storage only after project billing is arranged.');
-      }
       const file = new File(draft.photoUri);
       if (!file.exists) throw new Error('The selected photo is no longer available.');
       if (file.size > 5 * 1024 * 1024) throw new Error('Choose a photo smaller than 5 MB.');
-      const bytes = await file.bytes();
-      photoPath = 'items/' + author._id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2);
-      const photo = ref(getStorage(getApp()), photoPath);
-      await uploadBytes(photo, bytes, { contentType: file.type || 'image/jpeg' });
-      imageUrl = await getDownloadURL(photo);
+      if (firebaseStorageEnabled) {
+        const bytes = await file.bytes();
+        photoPath = 'items/' + author._id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2);
+        const photo = ref(getStorage(getApp()), photoPath);
+        await uploadBytes(photo, bytes, { contentType: file.type || 'image/jpeg' });
+        imageUrl = await getDownloadURL(photo);
+      } else {
+        // Fallback pending Storage: compress and embed a small JPEG in the Firestore document.
+        const compressed = await manipulateAsync(
+          draft.photoUri,
+          [{ resize: { width: 900 } }],
+          { compress: 0.62, format: SaveFormat.JPEG, base64: true },
+        );
+        if (!compressed.base64) throw new Error('Could not prepare the photo for offline publishing.');
+        if (compressed.base64.length > 900 * 1024) {
+          throw new Error('The photo is too large for the Storage-free fallback. Remove it or enable Firebase Storage.');
+        }
+        imageUrl = 'data:image/jpeg;base64,' + compressed.base64;
+      }
     }
     const item = await addDoc(collection(db, 'items'), {
       ...fields, postedBy: author, ...(imageUrl ? { imageUrl, photoPath } : {}),
